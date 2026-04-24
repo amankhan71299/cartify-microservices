@@ -1,0 +1,19 @@
+{
+  "name": "ecommerce-microservices",
+  "version": "1.0.0",
+  "description": "Root package to run all microservices concurrently",
+  "scripts": {
+    "start": "concurrently \"npm run start-api\" \"npm run start-user\" \"npm run start-product\" \"npm run start-order\" \"npm run start-payment\" \"npm run start-notification\" \"npm run start-frontend\"",
+    "start-api": "cd api-gateway && npm start",
+    "start-user": "cd user-service && npm start",
+    "start-product": "cd product-service && npm start",
+    "start-order": "cd order-service && npm start",
+    "start-payment": "cd payment-service && npm start",
+    "start-notification": "cd notification-service && npm start",
+    "start-frontend": "cd frontend && npm run dev",
+    "install-all": "npm install && cd api-gateway && npm install && cd ../user-service && npm install && cd ../product-service && npm install && cd ../order-service && npm install && cd ../payment-service && npm install && cd ../notification-service && npm install && cd ../frontend && npm install"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
